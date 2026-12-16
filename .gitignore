@@ -1,0 +1,19 @@
+# Personal config & secrets (NEVER commit!)
+gp-split-vpn.json
+cookie.bin
+*.cookie
+*.key
+*.pfx
+*.p12
+
+# Build outputs & packaged artifacts
+GP-Split-VPN.exe
+GP-Split-VPN-Portable.zip
+portable/
+GP-Split-VPN-Portable/
+selftest_result.txt
+*.log
+*.tmp
+
+# Third-party gpclient binaries (downloaded separately or attached to GitHub Releases)
+bin/

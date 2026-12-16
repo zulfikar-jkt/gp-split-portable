@@ -1,0 +1,20 @@
+{
+  "PortalUrl": "vpn.example.com",
+  "Gateway": "",
+  "Email": "nama@example.com",
+  "Username": "username_anda",
+  "PasswordDpapi": "",
+  "UseCookieCache": true,
+  "AutoReconnect": true,
+  "MaxRetries": 10,
+  "WhitelistEntries": [
+    {
+      "Ip": "10.0.0.10",
+      "Note": "Contoh SSH Internal"
+    },
+    {
+      "Ip": "203.0.113.10",
+      "Note": "Contoh App Internal"
+    }
+  ]
+}
