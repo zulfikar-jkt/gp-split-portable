@@ -6,6 +6,10 @@ Cukup masukkan daftar IP/subnet tertentu yang memang perlu lewat VPN — seluruh
 
 > **Tanpa install GP Connect & tanpa install driver tambahan.** Paket portable mendukung **Windows 10/11 x64 (Intel/AMD)** dan **Windows 11 ARM64** secara otomatis.
 
+### Download Cepat
+- **[Download GP-Split-VPN-Portable.zip (Windows x64 & ARM64)](https://github.com/zulfikar-jkt/gp-split-portable/releases/latest/download/GP-Split-VPN-Portable.zip)**
+- Atau lihat semua versi di halaman **[Releases](https://github.com/zulfikar-jkt/gp-split-portable/releases/latest)**
+
 ---
 
 ## Fitur & Kapabilitas
@@ -29,7 +33,7 @@ Cukup masukkan daftar IP/subnet tertentu yang memang perlu lewat VPN — seluruh
 ## Cara Pakai (Untuk Pengguna)
 
 ### 1. Download & Ekstrak
-1. Unduh **`GP-Split-VPN-Portable.zip`** dari halaman **Releases** repo ini.
+1. Unduh **[GP-Split-VPN-Portable.zip](https://github.com/zulfikar-jkt/gp-split-portable/releases/latest/download/GP-Split-VPN-Portable.zip)** (atau melalui halaman [Releases](https://github.com/zulfikar-jkt/gp-split-portable/releases/latest)).
 2. **Ekstrak seluruh isi ZIP** ke satu folder (misal `D:\Tools\GP-Split-VPN`).
    > ⚠️ **Penting:** Jangan hanya mengambil `GP-Split-VPN.exe` saja tanpa folder `bin\`.
 
