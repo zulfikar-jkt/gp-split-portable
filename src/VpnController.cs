@@ -25,6 +25,7 @@ namespace GPSplitVPN
         // Optional hooks for automated self-testing
         internal string GpClientPathOverride;
         internal bool SkipSystemNetworkOps;
+        internal string LastLaunchArgs;
 
         private static readonly Regex AnsiRegex = new Regex(
             @"\x1B\[[0-9;?]*[A-Za-z]",
@@ -516,8 +517,15 @@ namespace GPSplitVPN
             {
                 args.Append(" --cookie-cache");
             }
+            if (!_currentConfig.DisableHip)
+            {
+                args.Append(" --hip");
+            }
 
-            EmitLog("Menghubungkan ke " + portal + (_currentConfig.UseCookieCache ? " (cookie cache)" : " (fresh login)") + "...");
+            LastLaunchArgs = args.ToString();
+            EmitLog("Menghubungkan ke " + portal
+                + (_currentConfig.UseCookieCache ? " (cookie cache" : " (fresh login")
+                + (_currentConfig.DisableHip ? ", tanpa HIP)" : ", +HIP)") + "...");
 
             lock (_sync)
             {
@@ -605,7 +613,13 @@ namespace GPSplitVPN
                         || line.IndexOf("Connected to VPN", StringComparison.Ordinal) >= 0
                         || line.IndexOf("auth server started", StringComparison.Ordinal) >= 0
                         || line.IndexOf("Using Wintun", StringComparison.Ordinal) >= 0
-                        || line.IndexOf("Failed", StringComparison.OrdinalIgnoreCase) >= 0)
+                        || line.IndexOf("Failed", StringComparison.OrdinalIgnoreCase) >= 0
+                        || line.IndexOf("HIP", StringComparison.OrdinalIgnoreCase) >= 0
+                        || line.IndexOf("rekey", StringComparison.OrdinalIgnoreCase) >= 0
+                        || line.IndexOf("dpd", StringComparison.OrdinalIgnoreCase) >= 0
+                        || line.IndexOf("disconnect", StringComparison.OrdinalIgnoreCase) >= 0
+                        || line.IndexOf("timeout", StringComparison.OrdinalIgnoreCase) >= 0
+                        || line.IndexOf("exiting", StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         EmitLog(line);
                     }
@@ -735,9 +749,9 @@ namespace GPSplitVPN
                     VpnSessionState snap = GetStateSnapshot();
 
                     if (unavailSince != DateTime.MinValue
-                        && (DateTime.UtcNow - unavailSince).TotalSeconds >= 25)
+                        && (DateTime.UtcNow - unavailSince).TotalSeconds >= 45)
                     {
-                        EmitLog("Transport VPN tidak pulih (>25d), memicu reconnect otomatis...");
+                        EmitLog("Transport VPN tidak pulih (>45d), memicu reconnect otomatis...");
                         NetworkManager.KillProcessTree(proc.Id);
                         break;
                     }

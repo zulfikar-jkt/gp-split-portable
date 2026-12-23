@@ -49,6 +49,7 @@ namespace GPSplitVPN
         public bool UseCookieCache { get; set; }
         public bool AutoReconnect { get; set; }
         public int MaxRetries { get; set; }
+        public bool DisableHip { get; set; }
         public List<WhitelistEntry> WhitelistEntries { get; set; }
         // Legacy field kept only for transparent migration from v1 config files
         public string WhitelistText { get; set; }

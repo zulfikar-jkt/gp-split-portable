@@ -275,6 +275,10 @@ namespace GPSplitVPN
                 {
                     failures.Add("STDERR integration test failed: reachedConnected=" + reachedConnected + " appliedRoutes=" + appliedRoutes);
                 }
+                if (string.IsNullOrEmpty(vcLive.LastLaunchArgs) || vcLive.LastLaunchArgs.IndexOf("--hip", StringComparison.Ordinal) < 0)
+                {
+                    failures.Add("Expected --hip in gpclient args, got: " + vcLive.LastLaunchArgs);
+                }
 
                 // 6. Integration test: MaxRetries stops cleanly after exactly 3 failures
                 string mockFail = Path.Combine(mockDir, "mock_fail.cmd");
